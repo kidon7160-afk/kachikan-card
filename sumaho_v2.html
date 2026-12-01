@@ -669,7 +669,16 @@ body.net{background:var(--host-bg)}
 .hcard .ht{aspect-ratio:var(--ta,3.03)}
 .hcard .ha{aspect-ratio:var(--ia,1)}
 .hcard .ha img{margin-top:var(--imt,-47.04%)}
-.hcard .ha::after{background:radial-gradient(ellipse 26% var(--ry,26%) at 100% var(--cy,105.5%),#fff 98%,transparent 100%)}
+.hcard .ha::after{background:radial-gradient(ellipse 27.2% var(--ry,27.2%) at 100% var(--cy,105.5%),#fff 98%,transparent 100%)}
+
+/* ? on each held card + hint viewer */
+.fan .hq{position:absolute;top:-8px;right:-6px;z-index:3;width:28px;height:28px;border-radius:50%;background:#fff;color:#360EC4;font-weight:900;font-size:.95rem;line-height:28px;text-align:center;box-shadow:0 1px 2px rgba(58,64,92,.25),0 4px 8px -2px rgba(58,64,92,.4);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fan .hq:active{transform:scale(.9)}
+.peek{position:fixed;inset:0;z-index:200;background:rgba(36,28,70,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:0 5%;animation:peekin .18s ease-out}
+.peekin{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.peek .hcard{width:100%;pointer-events:auto;box-shadow:0 18px 40px -12px rgba(20,20,50,.55)}
+.peekx{border:0;border-radius:24px;height:44px;padding:0 28px;background:#fff;color:#360EC4;font-weight:700;font-size:.95rem;box-shadow:0 6px 14px -6px rgba(20,20,50,.5)}
+@keyframes peekin{from{opacity:0}to{opacity:1}}
 </style>
 </head><body class="net">
 
@@ -1354,8 +1363,8 @@ function handList(w,pickable){
     if(i<g.hand.length){
       var ci=g.hand[i],cw=word(ci),img=CARD_IMG[cw]?'<img alt="" draggable="false" src="'+CARD_IMG[cw]+'">':'<span class="ft">'+esc(cw)+'</span>';
       h+=pickable?
-        '<button class="hc" '+st+' type="button" role="listitem" data-act="swapTo" data-arg="'+i+'" aria-label="「'+esc(cw)+'」を手放して入れ替える">'+img+'</button>':
-        '<div class="hc" '+st+' role="listitem" aria-label="'+esc(cw)+'">'+img+'</div>';
+        '<button class="hc" '+st+' type="button" role="listitem" data-act="swapTo" data-arg="'+i+'" aria-label="「'+esc(cw)+'」を手放して入れ替える">'+img+'<span class="hq" role="button" tabindex="0" data-peek="'+ci+'" aria-label="「'+esc(cw)+'」のヒントを見る">?</span></button>':
+        '<div class="hc" '+st+' role="listitem" aria-label="'+esc(cw)+'">'+img+'<span class="hq" role="button" tabindex="0" data-peek="'+ci+'" aria-label="「'+esc(cw)+'」のヒントを見る">?</span></div>';
     }else h+='<div class="hc empty" '+st+' role="listitem" aria-label="空きスロット"><span>'+(i+1)+'</span></div>';
   }
   return h+'</div>';
@@ -1385,7 +1394,7 @@ function deckBox(left){
   if(!n)st='<span class="stk0"></span>';
   return '<div class="deckbox" role="status" aria-label="山札はあと'+left+'枚"><div class="dtx">山札 あと<div class="dn"><b>'+left+'</b>枚</div></div></div>';
 }
-var CARD_LAYOUT={"どうやって作られたか":"--ta:2.434;--ia:1.1035;--imt:-55.19%;--ry:28.3%;--cy:106.06%","どこで作られたか":"--ta:2.434;--ia:1.1035;--imt:-55.19%;--ry:28.3%;--cy:106.06%"};
+var CARD_LAYOUT={"どうやって作られたか":"--ta:2.434;--ia:1.1035;--imt:-55.19%;--ry:29.6%;--cy:106.06%","どこで作られたか":"--ta:2.434;--ia:1.1035;--imt:-55.19%;--ry:29.6%;--cy:106.06%"};
 function gameView(w){
   var g=S.p[w].g,o=other(w),og=S.p[o].g,mine=S.turn===w,on=PERSONA[o].name;
   var left=S.deck.length+(S.cur!=null?1:0);
@@ -1892,6 +1901,26 @@ function startSolo(){
 
 /* ---------- events ---------- */
 var stage=$("stage");
+
+function peekHTML(ci){
+  var cw=word(ci),im=CARD_IMG[cw]||"",ht=hintOf(ci);
+  return '<div class="peek" role="dialog" aria-label="「'+esc(cw)+'」のヒント"><div class="peekin"><div class="hcard" style="'+(CARD_LAYOUT[cw]||"")+'"><span class="ha"><img alt="" draggable="false" src="'+im+'"></span><div class="hr"><span class="ht"><img alt="" draggable="false" src="'+im+'"></span>'+(ht?'<p>'+esc(ht)+'</p>':'')+'</div><span class="hk"><img alt="" draggable="false" src="'+im+'"></span></div><button class="peekx" type="button">とじる</button></div></div>';
+}
+function peekOpen(t){
+  var ci=+t.getAttribute("data-peek");if(isNaN(ci))return;
+  var old=document.querySelector(".peek");if(old)old.remove();
+  var d=document.createElement("div");d.innerHTML=peekHTML(ci);document.body.appendChild(d.firstChild);
+}
+function peekClose(){var o=document.querySelector(".peek");if(o)o.remove()}
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest(".peek")){if(!e.target.closest(".hcard"))peekClose();return}
+  var q=e.target.closest&&e.target.closest("[data-peek]");
+  if(q){e.stopPropagation();e.preventDefault();peekOpen(q)}
+},true);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")peekClose();
+  if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("data-peek")!==null){e.preventDefault();e.stopPropagation();peekOpen(e.target)}
+},true);
 stage.addEventListener("click",function(e){
   if(ROLE==="watch")return;
   var b=e.target.closest("[data-act]");if(!b||b.disabled)return;
