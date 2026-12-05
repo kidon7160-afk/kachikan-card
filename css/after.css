@@ -79,7 +79,7 @@ body.after{background:var(--bgp)}
 .rcard .kicker{position:relative;display:inline-block;background:#fff;color:var(--blue);border-radius:99px;padding:.15em 1em;font-size:14px;font-weight:900;box-shadow:0 3px 0 rgba(54,14,196,.2)}
 .rcard .nm{position:relative;height:clamp(60px,14vw,86px);width:auto;margin:10px auto 0;animation:nmIn .9s var(--pop) both .25s}
 @keyframes nmIn{0%{transform:scale(.3) rotate(-10deg);opacity:0}100%{transform:none;opacity:1}}
-.rcard .big{position:relative;height:clamp(190px,44vw,290px);width:auto;margin:6px auto 0;animation:chIn .9s var(--pop) both .05s,chBob2 3.2s ease-in-out infinite 1s;transform-origin:50% 100%}
+.rcard .big{position:relative;height:calc(clamp(200px,46vw,300px)*var(--k,1));width:auto;margin:6px auto 0;animation:chIn .9s var(--pop) both .05s,chBob2 3.2s ease-in-out infinite 1s;transform-origin:50% 100%}
 @keyframes chIn{0%{opacity:0;transform:translateY(60px) scale(.4)}100%{opacity:1;transform:none}}
 @keyframes chBob2{50%{transform:translateY(-8px) scaleY(1.02)}}
 .rcard .tgl{position:relative;display:inline-block;margin-top:12px;background:var(--blue);color:#fff;border-radius:99px;padding:.2em 1.1em;font-weight:900;font-size:15px}
@@ -122,7 +122,7 @@ body.after{background:var(--bgp)}
 .rec .del:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
 .tl{display:flex;align-items:flex-end;gap:0;overflow-x:auto;padding:10px 6px 6px;margin-bottom:14px;scroll-snap-type:x proximity}
 .tl .nd{flex:none;display:grid;justify-items:center;gap:2px;font-size:11px;color:#5a3fd0;position:relative;padding:0 14px;scroll-snap-align:center}
-.tl .nd img{height:54px;width:auto}
+.tl .nd img{width:auto}
 .tl .nd::after{content:"";position:absolute;right:-6px;bottom:30px;width:12px;height:3px;background:#c9bdf5}
 .tl .nd:last-child::after{display:none}
 .empty{text-align:center;padding:22px 10px;color:#5a3fd0;font-size:14px}
