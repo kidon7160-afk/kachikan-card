@@ -46,7 +46,6 @@
 
   /* コイン・カートの飾り */
   $("#ill1").innerHTML=ill("cart","--w:70px;left:3%;top:30px;--r:-10deg;--t:6s")+ill("coin","--w:40px;right:5%;top:46px;--r:12deg;--t:5s;--dl:-2s")+ill("stack","--w:44px;right:3%;bottom:30px;--r:6deg;--t:6.5s;--dl:-1s");
-  $("#ill2").innerHTML=ill("coins","--w:84px;left:6%;top:36px;--r:-6deg;--t:6s")+ill("cart","--w:72px;right:7%;bottom:40px;--r:8deg;--t:5.5s;--dl:-2s")+ill("coin","--w:38px;left:20%;bottom:50px;--r:-12deg;--t:4.6s;--dl:-1s");
   /* リボン */
   var names=CARDS.map(function(c){return c[0]}),html="";
   var ri=0;for(var k=0;k<2;k++)names.forEach(function(n){html+="<span>"+n+"</span>"+(["<i>✦</i>",'<img class="ic" src="assets/ill/coin.png" alt="">',"<i>✦</i>",'<img class="ic" src="assets/ill/cart.png" alt="">'][ri++%4])});

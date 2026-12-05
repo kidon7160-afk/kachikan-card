@@ -152,7 +152,6 @@
     if(opt.fresh)h+=opt.saved?'<div class="saved">✓ 記録しました</div>':'<div class="saved" style="background:var(--coral)">記録を保存できませんでした(リンクで残せます)</div>';
     var fd=fmt(rec.d);
     h+='<div class="rcard" style="--tb:'+T.bg+'"><div class="rays"></div>'+
-      stk("st-star","--w:46px;left:6%;top:70px;--r:-10deg;--t:4s")+stk("st-burst","--w:52px;right:6%;top:46px;--t:16s")+stk("st-spark","--w:24px;right:14%;top:210px;--t:3.6s")+stk("st-bolt","--w:30px;left:12%;top:230px;--r:12deg")+ill("coin","--w:40px;left:3%;top:120px;--r:-14deg;--t:5s")+ill("cart","--w:60px;right:3%;top:250px;--r:8deg;--t:6s;--dl:-1s")+
       '<span class="kicker">'+fd.y+'.'+fd.md.replace("/",".")+' ・ '+rec.n+'人であそんだ</span><div style="height:2px"></div>'+
       '<div style="position:relative;font-size:15px;color:var(--ink);margin-top:10px">あなたのタイプは</div>'+
       '<img class="nm" src="'+typeLogo(R.top)+'" alt="'+T.name+'"><br>'+
