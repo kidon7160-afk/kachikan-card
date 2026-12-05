@@ -1,0 +1,68 @@
+/* カチカントーク サイト共通スタイル */
+@font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(../assets/fonts/zen-bold.woff2) format("woff2"),url(../assets/fonts/zen-bold.woff) format("woff")}
+@font-face{font-family:"Zen Maru Gothic";font-weight:900;font-display:swap;src:url(../assets/fonts/zen-black.woff2) format("woff2"),url(../assets/fonts/zen-black.woff) format("woff")}
+@font-face{font-family:"Dela Gothic One";font-weight:400;font-display:swap;src:url(../assets/fonts/dela.woff2) format("woff2"),url(../assets/fonts/dela.woff) format("woff")}
+
+:root{
+  --blue:#360EC4;--ink:#2A0AA0;--pink:#E466A8;--bgp:#F0CBD0;--soft:#F8E4E7;--paper:#FFF9F8;
+  --yellow:#F5C92A;--cyan:#34BCDE;--green:#04BF77;--purple:#8E5CFF;--coral:#EB786F;
+  --shadow:0 10px 24px rgba(60,44,90,.14);
+  --pop:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bgp);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;font-weight:700;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== ロゴ風の太い見出し(青ふち+白ふち) ===== */
+.pop{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;color:var(--pink);
+  -webkit-text-stroke:.16em var(--blue);paint-order:stroke fill;stroke-linejoin:round;
+  filter:drop-shadow(0 0 0 #fff) drop-shadow(.06em 0 0 #fff) drop-shadow(-.06em 0 0 #fff) drop-shadow(0 .06em 0 #fff) drop-shadow(0 -.06em 0 #fff);
+  letter-spacing:.02em;line-height:1.15}
+.pop.blue{color:#fff}
+.h2{font-size:clamp(26px,5.6vw,46px);margin:0 0 6px}
+.lead{margin:10px 0 0;font-size:clamp(14px,2.3vw,17px);color:#4a2fc0;max-width:36em}
+
+/* ===== ハーフトーン ===== */
+.dots{position:absolute;border-radius:50%;pointer-events:none;
+  background-image:radial-gradient(circle,var(--pink) 30%,transparent 32%);background-size:var(--ds,18px) var(--ds,18px);opacity:.9}
+.dots.field{border-radius:0;inset:0;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+
+/* ===== ステッカー ===== */
+.stk{position:absolute;width:var(--w,60px);height:auto;aspect-ratio:1;pointer-events:none;overflow:visible;animation:stkF var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s);rotate:var(--r,0deg);filter:drop-shadow(0 4px 0 rgba(54,14,196,.14))}
+@keyframes stkF{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.stk.spin{animation:stkS var(--t,14s) linear infinite}
+@keyframes stkS{to{rotate:calc(var(--r,0deg) + 360deg)}}
+
+/* ===== ボタン ===== */
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.5em;border-radius:999px;font-weight:900;font-size:clamp(15px,2.6vw,18px);
+  background:var(--blue);color:#fff;box-shadow:0 5px 0 #1d0785,0 12px 20px rgba(54,14,196,.2);transition:transform .18s var(--pop),box-shadow .18s;text-decoration:none;position:relative;user-select:none}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1d0785}
+.btn.pink{background:var(--pink);box-shadow:0 5px 0 #b13a82,0 12px 20px rgba(228,102,168,.25)}
+.btn.pink:active{box-shadow:0 1px 0 #b13a82}
+.btn.ghost{background:#fff;color:var(--blue);box-shadow:0 5px 0 rgba(54,14,196,.25),0 10px 18px rgba(60,44,90,.1);outline:3px solid var(--blue);outline-offset:-3px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn small{font-size:.75em;opacity:.85}
+
+/* ===== クリックで出る星 ===== */
+.burst{position:fixed;z-index:99;pointer-events:none;width:22px;height:22px;margin:-11px 0 0 -11px;animation:burst .8s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(1) rotate(var(--br));opacity:0}}
+
+/* ===== ヘッダー ===== */
+.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;pointer-events:none}
+.top a{pointer-events:auto}
+.top .mini{height:34px;width:auto;filter:drop-shadow(0 2px 0 rgba(255,255,255,.7))}
+.top .nav{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:.4em 1em;border-radius:999px;background:#fff;color:var(--blue);font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 3px 0 rgba(54,14,196,.2);transition:transform .15s var(--pop)}
+.chip:hover{transform:translateY(-2px)}
+.chip.on{background:var(--blue);color:#fff}
+
+/* ===== reduce motion ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
