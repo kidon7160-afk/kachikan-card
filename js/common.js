@@ -12,6 +12,7 @@
   '</defs></svg>';
   document.body.insertAdjacentHTML("afterbegin",sp);
 
+  window.ill=function(n,css){return '<img class="stk ill" src="assets/ill/'+n+'.png" alt="" style="'+(css||'')+'">'};
   window.stk=function(id,css){return '<svg class="stk" style="'+(css||"")+'" viewBox="0 0 100 100" aria-hidden="true"><use href="#'+id+'"/></svg>'};
 
   /* 星のはじけ */
