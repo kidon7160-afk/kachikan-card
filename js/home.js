@@ -66,7 +66,7 @@
     var T=TYPES[t],cs=CARDS.filter(function(c){return c[1]===t}).map(function(c){return "<span>"+c[0]+"</span>"}).join("");
     var d=document.createElement("button");d.className="tc";d.setAttribute("aria-label",T.name+"タイプ。タップでうらがえす");
     d.innerHTML='<div class="in2">'+
-      '<div class="face" style="--bg:'+T.bg+'"><span class="more">タップ</span><div class="pic"><img src="'+charImg(t)+'" alt="" loading="lazy"></div><img class="nm" src="'+typeLogo(t)+'" alt="'+T.name+'" loading="lazy"><div class="tg">'+T.tagline+'</div></div>'+
+      '<div class="face" style="--bg:'+T.bg+'"><span class="more">タップ</span><div class="pic"><img src="'+charImg(t)+'" alt="" loading="lazy" style="height:'+(84*charK(t)).toFixed(1)+'%"></div><img class="nm" src="'+typeLogo(t)+'" alt="'+T.name+'" loading="lazy"><div class="tg">'+T.tagline+'</div></div>'+
       '<div class="face back" style="--bg:'+T.bg+'"><img class="nm" src="'+typeLogo(t)+'" alt="" loading="lazy"><p>'+T.desc+'</p><div class="cs">'+cs+'</div></div></div>';
     d.addEventListener("click",function(ev){d.classList.toggle("f");burst(ev.clientX,ev.clientY,7)});
     grid.appendChild(d);
@@ -98,7 +98,7 @@
   }
   function end(){
     [].forEach.call(d3,function(d){d.className="done"});
-    $("#trio").innerHTML=picked.map(function(t,i){return '<img src="'+charImg(t)+'" alt="'+TYPES[t].name+'">'}).join("");
+    $("#trio").innerHTML=picked.map(function(t,i){return '<img src="'+charImg(t)+'" alt="'+TYPES[t].name+'" style="height:'+(100*charK(t)).toFixed(0)+'%">'}).join("");
     $("#resT").textContent="えらんだのは、"+picked.map(function(t){return TYPES[t].name}).join("・")+" のなかま";
     duel.classList.add("end");
   }

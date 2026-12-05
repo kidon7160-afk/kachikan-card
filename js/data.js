@@ -59,6 +59,9 @@ var TYPE_ORDER=["onri","earth","logica","chroni","link","move"];
 var RW=[5,4,3,2,1];
 var CARD_DIR="assets/card/";
 function cardImg(i){return CARD_DIR+CARDS[i][0]+".webp"}
+/* キャラの大きさの比(参考イラストの高さから。ムーブがいちばん大きい) */
+var CHAR_S={onri:1,earth:.726,logica:1.007,chroni:.70,link:.666,move:1.11};
+function charK(t){return Math.pow(CHAR_S[t]/1.11,.8)}
 function charImg(t){return "assets/char/char_"+t+".webp"}
 function typeLogo(t){return "assets/char/logo_"+t+".webp"}
 function typeIcon(t){return "assets/char/icon_"+t+".webp"}

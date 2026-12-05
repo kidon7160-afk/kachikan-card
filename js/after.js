@@ -156,7 +156,7 @@
       '<span class="kicker">'+fd.y+'.'+fd.md.replace("/",".")+' ・ '+rec.n+'人であそんだ</span><div style="height:2px"></div>'+
       '<div style="position:relative;font-size:15px;color:var(--ink);margin-top:10px">あなたのタイプは</div>'+
       '<img class="nm" src="'+typeLogo(R.top)+'" alt="'+T.name+'"><br>'+
-      '<img class="big" src="'+charImg(R.top)+'" alt="'+T.name+'のキャラクター">'+
+      '<img class="big" style="--k:'+charK(R.top).toFixed(3)+'" src="'+charImg(R.top)+'" alt="'+T.name+'のキャラクター">'+
       '<div class="tgl" style="background:'+(R.top==="onri"?"#B87F00":T.color)+'">'+T.tagline+'</div>'+
       '<p class="ds">'+T.desc+'</p></div>';
     h+='<h3 class="sub2">えらんだ5枚</h3><div class="fanr" id="fanr">'+rec.o.map(function(ci,i){return '<div class="fc" style="--i:'+i+';--k:'+Math.abs(i-2)*Math.abs(i-2)*.5+';z-index:'+(i+1)+'"><b>'+(i+1)+'</b><img src="'+cardImg(ci)+'" alt="'+(i+1)+'ばん目 '+CARDS[ci][0]+'"></div>'}).join("")+'</div>';
@@ -198,7 +198,7 @@
   function drawRecs(){
     var a=sorted(load()),box=$("#recs"),tl=$("#tl");
     if(!a.length){tl.innerHTML="";box.innerHTML='<div class="empty"><img src="assets/char/char_earth.webp" alt="">まだ記録がありません。<br>あそんだあとに、5枚を入れてみよう。</div>';return}
-    tl.innerHTML=a.length>1?'<div class="tl">'+a.map(function(r){var t=computeType(r.o).top,f=fmt(r.d);return '<div class="nd"><img src="'+charImg(t)+'" alt="'+TYPES[t].name+'"><span>'+f.md+'</span></div>'}).join("")+'</div>':"";
+    tl.innerHTML=a.length>1?'<div class="tl">'+a.map(function(r){var t=computeType(r.o).top,f=fmt(r.d);return '<div class="nd"><img style="height:'+(54*charK(t)).toFixed(0)+'px" src="'+charImg(t)+'" alt="'+TYPES[t].name+'"><span>'+f.md+'</span></div>'}).join("")+'</div>':"";
     var tlE=tl.firstChild;if(tlE)tlE.scrollLeft=tlE.scrollWidth;
     box.innerHTML="";
     a.slice().reverse().forEach(function(r){
@@ -231,7 +231,7 @@
       rr(c,50,py,980,1010,64);c.lineWidth=8;c.strokeStyle="#360EC4";c.stroke();
       c.textAlign="center";c.fillStyle="#2A0AA0";c.font='900 40px "Zen Maru Gothic",sans-serif';c.fillText("あなたのタイプは",W/2,py+84);
       if(nm){var nh=112,nw=nh*nm.width/nm.height;c.drawImage(nm,(W-nw)/2,py+110,nw,nh)}
-      if(ch){var chh=330,cw=chh*ch.width/ch.height;c.drawImage(ch,(W-cw)/2,py+240,cw,chh)}
+      if(ch){var chh=340*charK(R.top),cw=chh*ch.width/ch.height;c.drawImage(ch,(W-cw)/2,py+240+(340-chh),cw,chh)}
       var tg=T.tagline,tw;c.font='900 38px "Zen Maru Gothic",sans-serif';tw=c.measureText(tg).width+70;
       rr(c,(W-tw)/2,py+592,tw,64,32);c.fillStyle=R.top==="onri"?"#B87F00":(T.color);c.fill();c.fillStyle="#fff";c.fillText(tg,W/2,py+636);
       var cw2=170,ch2=240,gap=22,x0=(W-(cw2*5+gap*4))/2;
