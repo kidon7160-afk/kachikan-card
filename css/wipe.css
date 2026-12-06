@@ -1,0 +1,7 @@
+/* ページ切りかえ: ロケットが下から上へ飛び、お尻から放射状にひろがるかたちの中が、カラフルな縦縞 */
+:root{--sw:clamp(44px,8.5vw,110px)}
+.wipe,html.kcw::before{background:repeating-linear-gradient(90deg,#E466A8 0 var(--sw),#EB786F var(--sw) calc(var(--sw)*2),#F5C92A calc(var(--sw)*2) calc(var(--sw)*3),#04BF77 calc(var(--sw)*3) calc(var(--sw)*4),#34BCDE calc(var(--sw)*4) calc(var(--sw)*5),#8E5CFF calc(var(--sw)*5) calc(var(--sw)*6))}
+.wipe{position:fixed;inset:0;z-index:9998;pointer-events:all}
+html.kcw::before{content:"";position:fixed;inset:0;z-index:9998}
+.wipe-rocket{position:fixed;left:0;top:0;z-index:9999;width:clamp(110px,22vmin,200px);pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 0 rgba(54,14,196,.25))}
+.wipe-flame{position:fixed;left:0;top:0;z-index:9999;width:clamp(36px,7vmin,64px);pointer-events:none;will-change:transform}
