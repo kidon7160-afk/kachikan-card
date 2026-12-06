@@ -1,3 +1,4 @@
+/* wipe v16 */
 /* ロケットでページ切りかえ(トップ → あそんだあと)
    ロケットが下から上へ飛び、通ったあとがカラフルな縦縞になる */
 (function(){
@@ -39,7 +40,7 @@
     document.body.style.pointerEvents="none";
     var W=innerWidth,H=innerHeight;
     var w=document.createElement("div");w.className="wipe";setFan(w,W*.5,H*1.2,0.01);
-    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp";r.alt="";
+    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp?v=16";r.alt="";
     var fl=document.createElementNS("http://www.w3.org/2000/svg","svg");fl.setAttribute("class","wipe-flame");fl.setAttribute("viewBox","0 0 40 40");
     fl.innerHTML='<path d="M20 38C8 30 8 16 20 2c12 14 12 28 0 36Z" fill="#F5C92A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 32c-5-5-5-11 0-17 5 6 5 12 0 17Z" fill="#EB786F"/>';
     document.body.appendChild(w);document.body.appendChild(fl);document.body.appendChild(r);
