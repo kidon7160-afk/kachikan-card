@@ -7,11 +7,15 @@
 <meta name="description" content="買い物で大切にしていることを、カードでえらんで、話してみよう。6タイプのなかまと遊ぶ、価値観カードゲーム。">
 <meta name="theme-color" content="#F0CBD0">
 <link rel="icon" href="assets/char/icon_move.webp" type="image/webp">
-<link rel="stylesheet" href="css/site.css?v=19">
-<link rel="stylesheet" href="css/home.css?v=19">
-<link rel="stylesheet" href="css/wipe.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/home.css?v=21">
+<link rel="stylesheet" href="css/wipe.css?v=21">
+<link rel="stylesheet" href="css/splash.css?v=21">
+<link rel="stylesheet" href="css/viewer.css?v=21">
+<script>try{if(sessionStorage.getItem("kc_splash"))document.documentElement.className+=" nosplash"}catch(e){}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img class="lg" src="assets/logo.png" alt=""></div>
 <header class="top">
   <a href="#top" aria-label="トップへ"><img class="mini" src="assets/logo.png" alt="" style="opacity:0;transition:.4s" id="miniLogo"></a>
   <nav class="nav"><a class="chip on" href="index.html">はじめて</a><a class="chip" href="after.html">あそんだあと</a></nav>
@@ -76,9 +80,10 @@
   <div class="wrap">
     <div class="head">
       <h2 class="pop round h2">6タイプの なかま</h2>
-      <p class="lead">5枚のならびかたで、どのなかまに近いかがわかります。カードをタップして、のぞいてみよう。</p>
+      <p class="lead">5枚のならびかたで、どのなかまに近いかがわかります。アイコンをタップして、なかまを見てみよう。</p>
     </div>
-    <div class="types" id="typeGrid"></div>
+    <div id="typeShow" aria-live="polite"></div>
+    <div id="typePick" role="group" aria-label="なかまをえらぶ"></div>
   </div>
 </section>
 
@@ -115,9 +120,11 @@
 </main>
 <footer class="foot">カチカントーク タイワシタイワ ・ 買い物の価値観カードゲーム</footer>
 
-<script src="js/data.js?v=19"></script>
-<script src="js/common.js?v=19"></script>
-<script src="js/home.js?v=19"></script>
-<script src="js/wipe.js?v=19"></script>
+<script src="js/data.js?v=21"></script>
+<script src="js/common.js?v=21"></script>
+<script src="js/home.js?v=21"></script>
+<script src="js/wipe.js?v=21"></script>
+<script src="js/viewer.js?v=21"></script>
+<script src="js/splash.js?v=21"></script>
 </body>
 </html>

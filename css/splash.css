@@ -1,0 +1,13 @@
+/* 最初にロゴだけが出て、画面が切りかわる */
+#splash{position:fixed;inset:0;z-index:10000;background:var(--bgp);display:grid;place-items:center;overflow:hidden}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(#E3A4C0 22%,transparent 24%) 0 0/22px 22px;opacity:.55;-webkit-mask-image:radial-gradient(70% 60% at 50% 50%,transparent 25%,#000 100%);mask-image:radial-gradient(70% 60% at 50% 50%,transparent 25%,#000 100%)}
+#splash .lg{position:relative;width:min(72vw,440px);height:auto;animation:lgIn .9s var(--pop) both,lgBob 2.6s ease-in-out .9s infinite;filter:drop-shadow(0 8px 0 rgba(54,14,196,.14))}
+#splash.out .lg{animation:lgOut .35s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes lgIn{from{transform:scale(.55) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes lgBob{50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes lgOut{to{transform:scale(1.18);opacity:0}}
+html.kcs-lock,html.kcs-lock body{overflow:hidden}
+html.nosplash #splash{display:none}
+.splash-bands{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:all}
+.splash-bands i{position:absolute;top:0;will-change:transform}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
