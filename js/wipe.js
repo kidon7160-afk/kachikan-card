@@ -1,4 +1,4 @@
-/* wipe v18 */
+/* wipe v19 */
 /* ロケットでページ切りかえ(トップ → あそんだあと)
    ロケットが下から上へ飛び、通ったあとがカラフルな縦縞になる */
 (function(){
@@ -25,7 +25,7 @@
       d.dataset.c=ci;wrap.appendChild(d);bands.push(d);
     }
     de.classList.remove("kcw");                      /* 先に作った縞とぴったり重なる */
-    var ease="cubic-bezier(.5,0,.9,.5)",STEP=70,DUR=560,go0=100;   /* 出だしはゆっくり→だんだん加速して、すっと抜ける */
+    var ease="cubic-bezier(.42,0,.9,.5)",STEP=32,DUR=520,go0=0;   /* 出だしはゆっくり→だんだん加速して、すっと抜ける */
     var anims=bands.map(function(d){
       return d.animate([{transform:"translateY(0)"},{transform:"translateY("+(-(H+sw+8))+"px)"}],{duration:DUR,delay:go0+(+d.dataset.c)*STEP,easing:ease,fill:"both"}).finished;
     });
@@ -49,11 +49,11 @@
     document.body.style.pointerEvents="none";
     var W=innerWidth,H=innerHeight;
     var w=document.createElement("div");w.className="wipe";setFan(w,W*.5,H*1.2,0.01);
-    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp?v=18";r.alt="";
+    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp?v=19";r.alt="";
     var fl=document.createElementNS("http://www.w3.org/2000/svg","svg");fl.setAttribute("class","wipe-flame");fl.setAttribute("viewBox","0 0 40 40");
     fl.innerHTML='<path d="M20 38C8 30 8 16 20 2c12 14 12 28 0 36Z" fill="#F5C92A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 32c-5-5-5-11 0-17 5 6 5 12 0 17Z" fill="#EB786F"/>';
     document.body.appendChild(w);document.body.appendChild(fl);document.body.appendChild(r);
-    var rw=r.offsetWidth||140,fw=fl.getBoundingClientRect().width||40,t0=null,D=1150,done=false;
+    var rw=r.offsetWidth||140,fw=fl.getBoundingClientRect().width||40,t0=null,D=1050,done=false;
     function finish(){if(done)return;done=true;location.href=url}
     function f(ts){
       if(t0==null)t0=ts;var t=Math.min(1,(ts-t0)/D),e=ease(t);
@@ -65,7 +65,7 @@
       setFan(w,x,fy,th);
       r.style.transform="translate("+(x-rw/2).toFixed(1)+"px,"+(y-rw/2).toFixed(1)+"px) rotate("+(-45+wob).toFixed(1)+"deg)";
       fl.style.transform="translate("+(x-fw/2).toFixed(1)+"px,"+(fy-fw*.25).toFixed(1)+"px) rotate(180deg) scale("+(.85+Math.sin(t*60)*.2).toFixed(2)+")";
-      if(t<1)requestAnimationFrame(f);else finish();
+      if(t<.9)requestAnimationFrame(f);else finish();   /* 画面がぜんぶ虹色になったら、すぐ次のページへ */
     }
     requestAnimationFrame(f);setTimeout(finish,2100);
   }
