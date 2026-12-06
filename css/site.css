@@ -1,6 +1,7 @@
 /* カチカントーク サイト共通スタイル */
 @font-face{font-family:"Zen Maru Gothic";font-weight:700;font-display:swap;src:url(../assets/fonts/zen-bold.woff2) format("woff2"),url(../assets/fonts/zen-bold.woff) format("woff")}
 @font-face{font-family:"Zen Maru Gothic";font-weight:900;font-display:swap;src:url(../assets/fonts/zen-black.woff2) format("woff2"),url(../assets/fonts/zen-black.woff) format("woff")}
+@font-face{font-family:"Mochiy Pop One";font-weight:400;font-display:swap;src:url(../assets/fonts/mochiy.woff2) format("woff2"),url(../assets/fonts/mochiy.woff) format("woff")}
 @font-face{font-family:"Dela Gothic One";font-weight:400;font-display:swap;src:url(../assets/fonts/dela.woff2) format("woff2"),url(../assets/fonts/dela.woff) format("woff")}
 
 :root{
@@ -70,3 +71,8 @@ a{color:inherit}
 /* コイン・カートのイラスト(白ぶち付き) */
 .stk.ill{height:auto;aspect-ratio:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 0 rgba(54,14,196,.14))}
 .rib .ic{display:inline-block;height:1.25em;width:auto;vertical-align:-.28em;margin:0 .35em;filter:drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)}
+
+/* 角が丸い見出し */
+.pop.round{font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;letter-spacing:.02em}
+
+.stk.sp{height:auto;aspect-ratio:auto}
