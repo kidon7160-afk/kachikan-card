@@ -1,4 +1,4 @@
-/* wipe v16 */
+/* wipe v17 */
 /* ロケットでページ切りかえ(トップ → あそんだあと)
    ロケットが下から上へ飛び、通ったあとがカラフルな縦縞になる */
 (function(){
@@ -11,23 +11,32 @@
     el.style.webkitMaskImage=m;el.style.maskImage=m;
   }
 
-  /* ---- 到着側: おうぎがとじて、ページがあらわれる ---- */
+  /* ---- 到着側: 色ごとに、すこしずつ時間をずらして上へはけていく ---- */
+  var BAND_COLS=["#E466A8","#EB786F","#F5C92A","#04BF77","#34BCDE","#8E5CFF"];   /* css/wipe.css の縞と同じ並び */
   function arrive(){
-    var W=innerWidth,H=innerHeight,ox=W*.5,oy=H*(1-1.3)+70;
-    var w=document.createElement("div");w.className="wipe";setFan(w,ox,oy,90);document.body.appendChild(w);
-    de.classList.remove("kcw");
-    var t0=null,D=900;
-    function f(ts){
-      if(t0==null)t0=ts;var t=Math.min(1,(ts-t0)/D);
-      if(t<1){setFan(w,ox,oy,Math.max(90*(1-ease(t)),.01));requestAnimationFrame(f)}else w.remove();
+    var W=innerWidth,H=innerHeight;
+    var probe=document.createElement("div");probe.style.cssText="position:absolute;visibility:hidden;width:var(--sw)";document.body.appendChild(probe);
+    var sw=probe.getBoundingClientRect().width||60;document.body.removeChild(probe);
+    var wrap=document.createElement("div");wrap.className="wipe-bands";document.body.appendChild(wrap);
+    var n=Math.ceil(W/sw)+1,bands=[];
+    for(var i=0;i<n;i++){
+      var d=document.createElement("i"),ci=i%6;
+      d.style.cssText="position:absolute;top:0;left:"+(i*sw)+"px;width:"+(sw+.6)+"px;height:"+(H+sw)+"px;background:"+BAND_COLS[ci]+";border-radius:0 0 "+(sw/2)+"px "+(sw/2)+"px";
+      d.dataset.c=ci;wrap.appendChild(d);bands.push(d);
     }
-    setTimeout(function(){requestAnimationFrame(f)},120);
+    de.classList.remove("kcw");                      /* 先に作った縞とぴったり重なる */
+    var ease="cubic-bezier(.66,0,.22,1)",STEP=95,DUR=720,go0=140;
+    var anims=bands.map(function(d){
+      return d.animate([{transform:"translateY(0)"},{transform:"translateY("+(-(H+sw+8))+"px)"}],{duration:DUR,delay:go0+(+d.dataset.c)*STEP,easing:ease,fill:"both"}).finished;
+    });
+    Promise.all(anims).then(function(){wrap.remove()},function(){wrap.remove()});
+    setTimeout(function(){wrap.remove()},go0+5*STEP+DUR+400);
   }
   if(de.classList.contains("kcw")){
     if(reduce){de.classList.remove("kcw")}else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrive);else arrive();
   }
   addEventListener("pageshow",function(e){
-    if(e.persisted){de.classList.remove("kcw");[].forEach.call(document.querySelectorAll(".wipe,.wipe-rocket,.wipe-flame"),function(n){n.remove()});document.body.style.pointerEvents=""}
+    if(e.persisted){de.classList.remove("kcw");[].forEach.call(document.querySelectorAll(".wipe,.wipe-bands,.wipe-rocket,.wipe-flame"),function(n){n.remove()});document.body.style.pointerEvents=""}
   });
 
   /* ---- 出発側 ---- */
@@ -40,7 +49,7 @@
     document.body.style.pointerEvents="none";
     var W=innerWidth,H=innerHeight;
     var w=document.createElement("div");w.className="wipe";setFan(w,W*.5,H*1.2,0.01);
-    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp?v=16";r.alt="";
+    var r=document.createElement("img");r.className="wipe-rocket";r.src="assets/sp/rocket.webp?v=17";r.alt="";
     var fl=document.createElementNS("http://www.w3.org/2000/svg","svg");fl.setAttribute("class","wipe-flame");fl.setAttribute("viewBox","0 0 40 40");
     fl.innerHTML='<path d="M20 38C8 30 8 16 20 2c12 14 12 28 0 36Z" fill="#F5C92A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M20 32c-5-5-5-11 0-17 5 6 5 12 0 17Z" fill="#EB786F"/>';
     document.body.appendChild(w);document.body.appendChild(fl);document.body.appendChild(r);

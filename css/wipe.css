@@ -5,3 +5,6 @@
 html.kcw::before{content:"";position:fixed;inset:0;z-index:9998}
 .wipe-rocket{position:fixed;left:0;top:0;z-index:9999;width:clamp(110px,22vmin,200px);pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 0 rgba(54,14,196,.25))}
 .wipe-flame{position:fixed;left:0;top:0;z-index:9999;width:clamp(36px,7vmin,64px);pointer-events:none;will-change:transform}
+
+.wipe-bands{position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:all}
+.wipe-bands i{will-change:transform}
