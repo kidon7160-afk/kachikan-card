@@ -143,11 +143,5 @@ section.sec{position:relative;padding:clamp(54px,9vw,110px) 0}
   #sky .ill[src*="cart"]{--w:56px!important;left:5%!important;top:41%!important}
   #sky .ill[src*="stack"]{display:none}
   #sky .ill[src*="coins"]{--w:70px!important;right:4%!important;top:42%!important}
-  #sky .ill[src*="coin.png"]{--w:42px!important;left:auto!important;right:34%!important;top:58%!important}
+  #sky .ill[src*="coin.png"]{--w:38px!important;left:auto!important;right:34%!important;top:57%!important}
 }
-
-/* 惑星・宇宙飛行士 */
-.tc .spl{position:absolute;left:10px;top:8px;width:clamp(44px,17%,66px);height:auto;animation:splF 7s ease-in-out infinite;pointer-events:none;z-index:1}
-@keyframes splF{50%{transform:translateY(-4px) rotate(4deg)}}
-.duel .thinker{position:absolute;right:clamp(6px,3vw,26px);top:calc(-1 * clamp(52px,10vw,98px));width:clamp(40px,8vw,74px);height:auto;pointer-events:none;animation:splF 4.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.duel .thinker{animation:none}}
