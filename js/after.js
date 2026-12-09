@@ -313,4 +313,11 @@
     showResult(ex||hr,{shared:true});
   }
   addEventListener("hashchange",function(){var h=fromHash(location.hash);if(h&&(!current||current.o.join()!==h.o.join()))showResult(h,{shared:true})});
+
+  /* 追従中のスロットの上を不透明にして、スクロールするカードが透けないようにする */
+  (function(){
+    var sl=document.querySelector(".slots");if(!sl)return;
+    function chk(){sl.classList.toggle("stuck",sl.getBoundingClientRect().top<=53)}
+    addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);chk();
+  })();
 })();

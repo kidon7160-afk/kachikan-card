@@ -58,7 +58,7 @@ var CARDS = [ /* カード版(39枚)と同じ内容・名前 */
 var TYPE_ORDER=["onri","earth","logica","chroni","link","move"];
 var RW=[5,4,3,2,1];
 var CARD_DIR="assets/card/";
-function cardImg(i){return CARD_DIR+"c"+(i<10?"0":"")+i+".webp"}
+function cardImg(i){return CARD_DIR+"c"+(i<10?"0":"")+i+".webp?v=29"}
 /* キャラの大きさの比(参考イラストの高さから。ムーブがいちばん大きい) */
 var CHAR_S={onri:1,earth:.726,logica:1.007,chroni:.70,link:.666,move:1.11};
 function charK(t){return Math.pow(CHAR_S[t]/1.11,.8)}
