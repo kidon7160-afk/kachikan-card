@@ -37,19 +37,13 @@
     ppl.appendChild(b);
   });
 
-  var filters=$("#filters");
-  function fchip(key,label,color){
-    var b=document.createElement("button");b.className="chipf"+(key===filter?" on":"");b.textContent=label;if(color)b.style.setProperty("--c",color);
-    b.addEventListener("click",function(){filter=key;[].forEach.call(filters.children,function(x){x.classList.toggle("on",x.dataset.k===key)});drawGrid()});
-    b.dataset.k=key;filters.appendChild(b);
-  }
-  fchip("all","ぜんぶ");
-  TYPE_ORDER.forEach(function(t){fchip(t,TYPES[t].name,TYPES[t].color==="#FFD016"?"#E0A800":TYPES[t].color)});
+  /* タイプごとに並べると結果が分かってしまうので、固定のシャッフル順で並べる */
+  var ORDER=(function(){var o=CARDS.map(function(_,i){return i}),s=20261207;for(var i=o.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;var k=s%(i+1),t=o[i];o[i]=o[k];o[k]=t}return o})();
 
   function drawGrid(){
     var g=$("#grid");g.innerHTML="";
-    CARDS.forEach(function(c,i){
-      if(filter!=="all"&&c[1]!==filter)return;
+    ORDER.forEach(function(i){
+      var c=CARDS[i];
       var b=document.createElement("button");b.className="gc";b.dataset.i=i;b.setAttribute("aria-label",c[0]);
       b.innerHTML='<span class="bd"></span><img src="'+cardImg(i)+'" alt="'+c[0]+'" loading="lazy" width="180" height="254">';
       g.appendChild(b);
