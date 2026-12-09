@@ -1,0 +1,36 @@
+/* 診断結果：レシート */
+@font-face{font-family:"DotGothic";font-weight:400;font-display:swap;src:url(../assets/fonts/dot.woff2) format("woff2")}
+.rcp{max-width:390px;margin:0 auto;font-family:"DotGothic","Zen Maru Gothic",sans-serif;color:#3a3a3a;filter:drop-shadow(0 10px 0 rgba(54,14,196,.13))}
+.rcp-in{background:#FFFEF9;padding:26px 22px 38px;text-align:center;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x;
+  padding-top:34px;animation:rcpOut 1.8s cubic-bezier(.3,.6,.4,1) both}
+@keyframes rcpOut{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -20px 0)}}
+.rcp .lg{display:block;width:200px;height:auto;margin:0 auto}
+.rcp .t1{margin:8px 0 2px;font-size:20px;letter-spacing:.12em;color:#222}
+.rcp .mt{margin:2px 0;font-size:14px;letter-spacing:.06em;color:#666}
+.rcp hr{border:0;margin:14px 0}
+.rcp hr.ds{border-top:2px dashed #aaa}
+.rcp hr.eq{border-top:4px double #555;margin:16px 0 12px}
+.rcp .ln{display:flex;align-items:center;gap:8px;text-align:left;font-size:16px;margin:8px 0}
+.rcp .ln.hd{font-size:13px;color:#777;justify-content:space-between;margin:0 0 4px}
+.rcp .no{width:1.1em;color:#888;font-size:14px}
+.rcp .th{width:28px;height:auto;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25);flex:none}
+.rcp .it{display:flex;flex-direction:column;line-height:1.25}
+.rcp .it small{font-size:11px;color:#8a8a8a}
+.rcp .dt{flex:1;border-bottom:2px dotted #aaa;align-self:flex-end;margin-bottom:6px;min-width:12px}
+.rcp .pt{font-size:16px;min-width:1.4em;text-align:right;margin-left:auto}
+.rcp .ln.b{margin:6px 0}
+.rcp .ln.b .ic{width:28px;height:28px;object-fit:contain;flex:none}
+.rcp .ln.b .it{width:4.6em;flex:none;font-size:14px}
+.rcp .tr{flex:1;height:10px;background:repeating-linear-gradient(90deg,#e6e2d8 0 6px,transparent 6px 8px)}
+.rcp .fl{height:100%;width:0;transition:width 1.2s steps(14) .4s;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 8px)}
+.rcp .tot{margin:0 0 4px;font-size:15px;letter-spacing:.1em;color:#555}
+.rcp .nm{display:block;height:clamp(54px,14vw,70px);width:auto;margin:6px auto 0}
+.rcp .big{display:block;height:calc(220px*var(--k,1));width:auto;margin:8px auto 0}
+.rcp .tg{display:inline-block;margin-top:12px;color:#fff;padding:.25em 1em;font-size:15px;letter-spacing:.05em}
+.rcp .de{margin:12px 0 0;font-size:14px;line-height:1.85;text-align:left;color:#444}
+.rcp .bc{margin:6px 4px 0;opacity:.85}
+.rcp .no2{margin:4px 0 0;font-size:12px;letter-spacing:.3em;color:#777}
+.rcp .ty{margin:16px 0 0;font-size:14px;line-height:1.9;color:#555}
+@media (prefers-reduced-motion:reduce){.rcp-in{animation:none}.rcp .fl{transition:none}}

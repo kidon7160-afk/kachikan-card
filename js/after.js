@@ -128,6 +128,39 @@
     a.forEach(function(r,i){if(r.d<rec.d||(r.d===rec.d&&r.t<rec.t))idx=i});
     return idx>=0?a[idx]:null;
   }
+  /* ---------- レシート ---------- */
+  function mixHex(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function m(v){return Math.round(v*a+255*(1-a))}return "#"+[m(r),m(g),m(b)].map(function(v){return ("0"+v.toString(16)).slice(-2)}).join("")}
+  function tagCol(t){return t==="onri"?"#B87F00":TYPES[t].color}
+  var WD=["日","月","火","水","木","金","土"];
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function dateJa(d){var p=d.split("-").map(Number),w=new Date(p[0],p[1]-1,p[2]).getDay();return p[0]+"."+("0"+p[1]).slice(-2)+"."+("0"+p[2]).slice(-2)+"("+WD[w]+")"}
+  function barcodeSVG(seed,w,h){
+    var x=0,s=seed,out="";
+    while(x<w-4){s=Math.imul(s,1664525)+1013904223>>>0;var bw=1+(s>>>28)%4,gap=1+(s>>>24)%3;out+='<rect x="'+x+'" y="0" width="'+bw+'" height="'+h+'"/>';x+=bw+gap}
+    return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" height="'+h+'" preserveAspectRatio="none" aria-hidden="true" fill="#3a3a3a">'+out+'</svg>';
+  }
+  function receiptHTML(rec,R,T){
+    var no=("000000"+(hash(rec.o.join(",")+rec.d)%1000000)).slice(-6);
+    var lines=rec.o.map(function(ci,i){
+      return '<div class="ln"><span class="no">'+(i+1)+'</span><img class="th" src="'+cardImg(ci)+'" alt=""><span class="it">'+CARDS[ci][0]+'<small>'+TYPES[CARDS[ci][1]].name+'のカード</small></span><span class="dt"></span><span class="pt">'+RW[i]+'</span></div>';
+    }).join("");
+    var bars=R.ranked.map(function(t){
+      var s=R.scores[t];return '<div class="ln b"><img class="ic" src="'+typeIcon(t)+'" alt=""><span class="it">'+TYPES[t].name+'</span><div class="tr"><div class="fl" style="--c:'+(TYPES[t].color==="#FFD016"?"#F5C92A":TYPES[t].color)+'" data-w="'+(s/15*100)+'"></div></div><span class="pt">'+s+'</span></div>';
+    }).join("");
+    return '<div class="rcp"><div class="rcp-in" id="rcpIn">'+
+      '<img class="lg" src="assets/logo.png" alt="カチカントーク タイワシタイワ">'+
+      '<p class="t1">価値観レシート</p>'+
+      '<p class="mt">'+dateJa(rec.d)+'　'+rec.n+'名さま</p><p class="mt">No.'+no+'</p>'+
+      '<hr class="ds"><p class="tot">あなたのタイプは</p>'+
+      '<img class="nm" src="'+typeLogo(R.top)+'" alt="'+T.name+'"><img class="big" style="--k:'+charK(R.top).toFixed(3)+'" src="'+charImg(R.top)+'" alt="'+T.name+'のキャラクター">'+
+      '<div class="tg" style="background:'+tagCol(R.top)+'">'+T.tagline+'</div><p class="de">'+T.desc+'</p>'+
+      '<hr class="eq">'+
+      '<div class="ln hd"><span>選んだカード</span><span>pt</span></div>'+lines+
+      '<hr class="ds"><div class="ln hd"><span>6タイプの ちかさ</span><span>pt</span></div><div id="bars">'+bars+'</div>'+
+      '<hr class="ds"><div class="bc">'+barcodeSVG(hash(no),300,54)+'</div><p class="no2">'+no+'</p>'+
+      '<p class="ty">ご来店ありがとうございました<br>また お話しに きてね</p>'+
+    '</div></div>';
+  }
   var current=null;
   function showResult(rec,opt){
     opt=opt||{};current=rec;
@@ -150,16 +183,7 @@
     var h='';
     if(opt.fromRecs||opt.shared)h+='<button class="btn ghost sm back" id="bk">◀ もどる</button>';
     if(opt.fresh)h+=opt.saved?'<div class="saved">✓ 記録しました</div>':'<div class="saved" style="background:var(--coral)">記録を保存できませんでした(リンクで残せます)</div>';
-    var fd=fmt(rec.d);
-    h+='<div class="rcard" style="--tb:'+T.bg+'"><div class="rays"></div>'+
-      '<span class="kicker">'+fd.y+'.'+fd.md.replace("/",".")+' ・ '+rec.n+'人であそんだ</span><div style="height:2px"></div>'+
-      '<div style="position:relative;font-size:15px;color:var(--ink);margin-top:10px">あなたのタイプは</div>'+
-      '<img class="nm" src="'+typeLogo(R.top)+'" alt="'+T.name+'"><br>'+
-      '<img class="big" style="--k:'+charK(R.top).toFixed(3)+'" src="'+charImg(R.top)+'" alt="'+T.name+'のキャラクター">'+
-      '<div class="tgl" style="background:'+(R.top==="onri"?"#B87F00":T.color)+'">'+T.tagline+'</div>'+
-      '<p class="ds">'+T.desc+'</p></div>';
-    h+='<h3 class="sub2">えらんだ5枚</h3><div class="fanr" id="fanr">'+rec.o.map(function(ci,i){return '<div class="fc" style="--i:'+i+';--k:'+Math.abs(i-2)*Math.abs(i-2)*.5+';z-index:'+(i+1)+'"><b>'+(i+1)+'</b><img src="'+cardImg(ci)+'" alt="'+(i+1)+'ばん目 '+CARDS[ci][0]+'"></div>'}).join("")+'</div>';
-    h+='<h3 class="sub2">6タイプの ちかさ</h3><div class="bars" id="bars">'+scoreHTML+'</div>';
+    h+=receiptHTML(rec,R,T);
     if(rec.x!=null||rec.m){
       h+='<h3 class="sub2">この日のこと</h3><div class="cm">';
       if(rec.x!=null)h+='<div><h4>いちばん迷って手放したカード</h4><div class="thumbs">'+thumbs([rec.x])+'</div></div>';
@@ -169,15 +193,14 @@
     h+=diff;
     h+='<p class="note" style="margin-top:20px">タイプは、話すともっと変わります。もう一度あそんで、また入れてみてね。</p>';
     h+='<div class="acts"><button class="btn" id="saveImg">画像を保存</button><button class="btn ghost" id="copyLink">リンクをコピー</button>'+(opt.shared?'<button class="btn pink" id="addRec">この記録を追加</button>':'<button class="btn pink" id="newOne">もう一回入れる</button>')+'</div>';
+    document.body.style.background=mixHex(T.color==="#FFD016"?"#F5C92A":T.color,.26);
     $("#vRes").innerHTML=h;$("#vRes").className="rs on";$("#vForm").style.display="none";$(".ah").style.display="none";
     history.replaceState(null,"",location.pathname+toHash(rec));
     scrollTo({top:0,behavior:"instant"in window?"instant":"auto"});
     drawRecs();
     setTimeout(function(){
       [].forEach.call(document.querySelectorAll("#bars .fl"),function(f){f.style.width=f.dataset.w+"%"});
-      $("#fanr").classList.add("in");
     },reduce?0:500);
-    setTimeout(function(){burst(innerWidth/2,200,14)},reduce?0:900);
     var bk=$("#bk");if(bk)bk.onclick=backToForm;
     var nw=$("#newOne");if(nw)nw.onclick=backToForm;
     var ad=$("#addRec");if(ad)ad.onclick=function(){var a=load();if(a.some(function(r){return r.o.join()===rec.o.join()&&r.d===rec.d}))toast("もう記録にあります");else{a.push(rec);save(a);toast("記録に追加しました");drawRecs()}};
@@ -189,6 +212,7 @@
   }
   function backToForm(){
     history.replaceState(null,"",location.pathname);
+    document.body.style.background="";
     $("#vRes").className="rs";$("#vForm").style.display="";$(".ah").style.display="";
     picks=[];drop=null;mode="pick";$("#memo").value="";drawSlots();paintGrid();drawDrop();scrollTo(0,0);
   }
@@ -219,37 +243,70 @@
   function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
   function makeImage(rec,R){
     toast("画像をつくっています…");
-    var T=TYPES[R.top],W=1080,H=1440;
-    Promise.all([document.fonts?document.fonts.load('900 40px "Zen Maru Gothic"'):0,loadImg("assets/logo.png"),loadImg(typeLogo(R.top)),loadImg(charImg(R.top))].concat(rec.o.map(function(ci){return loadImg(cardImg(ci))}))).then(function(a){
-      var logo=a[1],nm=a[2],ch=a[3],cards=a.slice(4);
+    var T=TYPES[R.top],W=1080,PX=150,PW=780,CX=W/2,PY=70,FN='"DotGothic","Zen Maru Gothic",sans-serif';
+    var no=("000000"+(hash(rec.o.join(",")+rec.d)%1000000)).slice(-6);
+    Promise.all([document.fonts?document.fonts.load('34px "DotGothic"','価値観レシート0123'):0,loadImg("assets/logo.png"),loadImg(typeLogo(R.top)),loadImg(charImg(R.top))]
+      .concat(rec.o.map(function(ci){return loadImg(cardImg(ci))}))
+      .concat(R.ranked.map(function(t){return loadImg(typeIcon(t))}))).then(function(a){
+      var logo=a[1],nm=a[2],ch=a[3],cards=a.slice(4,9),icons=a.slice(9);
+      function dash(c,y,st){c.save();c.strokeStyle=st||"#aaa";c.lineWidth=4;c.setLineDash([14,10]);c.beginPath();c.moveTo(PX+40,y);c.lineTo(PX+PW-40,y);c.stroke();c.restore()}
+      function content(c){
+        var y=PY+90;
+        c.textAlign="center";
+        if(logo){var lw=430,lh=lw*logo.height/logo.width;c.drawImage(logo,CX-lw/2,y,lw,lh);y+=lh+34}
+        c.fillStyle="#222";c.font='46px '+FN;c.fillText("価値観レシート",CX,y+30);y+=62;
+        c.fillStyle="#666";c.font='28px '+FN;c.fillText(dateJa(rec.d)+"　"+rec.n+"名さま",CX,y+22);y+=42;c.fillText("No."+no,CX,y+22);y+=50;
+        dash(c,y);y+=50;
+        c.textAlign="center";c.fillStyle="#555";c.font='32px '+FN;c.fillText("あなたのタイプは",CX,y);y+=26;
+        if(nm){var nh=124,nw2=nh*nm.width/nm.height;c.drawImage(nm,CX-nw2/2,y,nw2,nh);y+=nh+20}
+        if(ch){var chh=420*charK(R.top),cw=chh*ch.width/ch.height;c.drawImage(ch,CX-cw/2,y,cw,chh);y+=chh+30}
+        c.font='34px '+FN;var tg=T.tagline,tw2=c.measureText(tg).width+80;c.fillStyle=tagCol(R.top);c.fillRect(CX-tw2/2,y,tw2,70);c.fillStyle="#fff";c.fillText(tg,CX,y+48);y+=70+46;
+        c.strokeStyle="#555";c.lineWidth=3;c.beginPath();c.moveTo(PX+40,y);c.lineTo(PX+PW-40,y);c.moveTo(PX+40,y+9);c.lineTo(PX+PW-40,y+9);c.stroke();y+=52;
+        c.textAlign="left";c.fillStyle="#777";c.font='26px '+FN;c.fillText("選んだカード",PX+50,y);c.textAlign="right";c.fillText("pt",PX+PW-50,y);y+=22;
+        rec.o.forEach(function(ci,i){
+          var rh=96;c.textAlign="left";
+          c.fillStyle="#888";c.font='28px '+FN;c.fillText(String(i+1),PX+50,y+rh/2+10);
+          var im=cards[i];if(im){var tw=56,th=tw*im.height/im.width;c.save();c.shadowColor="rgba(0,0,0,.3)";c.shadowBlur=5;c.shadowOffsetY=2;rr(c,PX+92,y+(rh-th)/2,tw,th,5);c.fillStyle="#fff";c.fill();c.restore();c.save();rr(c,PX+92,y+(rh-th)/2,tw,th,5);c.clip();c.drawImage(im,PX+92,y+(rh-th)/2,tw,th);c.restore()}
+          c.fillStyle="#3a3a3a";c.font='36px '+FN;var nmx=PX+176;c.fillText(CARDS[ci][0],nmx,y+44);var nw=c.measureText(CARDS[ci][0]).width;
+          c.fillStyle="#8a8a8a";c.font='22px '+FN;var sb=TYPES[CARDS[ci][1]].name+"のカード";c.fillText(sb,nmx,y+76);var sw=c.measureText(sb).width;
+          c.save();c.strokeStyle="#aaa";c.lineWidth=3;c.setLineDash([2,8]);c.lineCap="round";c.beginPath();c.moveTo(nmx+Math.max(nw,sw)+20,y+70);c.lineTo(PX+PW-110,y+70);c.stroke();c.restore();
+          c.textAlign="right";c.fillStyle="#3a3a3a";c.font='38px '+FN;c.fillText(String(RW[i]),PX+PW-50,y+56);
+          y+=rh;
+        });
+        y+=8;dash(c,y);y+=42;
+        c.textAlign="left";c.fillStyle="#777";c.font='26px '+FN;c.fillText("6タイプの ちかさ",PX+50,y);c.textAlign="right";c.fillText("pt",PX+PW-50,y);y+=24;
+        R.ranked.forEach(function(t,i){
+          var rh=68,s=R.scores[t],col=TYPES[t].color==="#FFD016"?"#F5C92A":TYPES[t].color;
+          var ic=icons[i];if(ic){var ih=48,iw=ih*ic.width/ic.height;if(iw>52){iw=52;ih=iw*ic.height/ic.width}c.drawImage(ic,PX+50+(52-iw)/2,y+(rh-ih)/2,iw,ih)}
+          c.textAlign="left";c.fillStyle="#3a3a3a";c.font='30px '+FN;c.fillText(TYPES[t].name,PX+116,y+rh/2+11);
+          var bx=PX+270,n=24,fill=Math.round(s/15*n);
+          for(var k=0;k<n;k++){c.fillStyle=k<fill?col:"#E6E2D8";c.fillRect(bx+k*17,y+rh/2-10,11,20)}
+          c.textAlign="right";c.fillStyle="#3a3a3a";c.font='34px '+FN;c.fillText(String(s),PX+PW-50,y+rh/2+12);
+          y+=rh;
+        });
+        dash(c,y);y+=44;
+        var s2=hash(no),x=CX-250,bh=96;c.fillStyle="#3a3a3a";
+        while(x<CX+246){s2=Math.imul(s2,1664525)+1013904223>>>0;var bw=3+(s2>>>28)%6,gp=3+(s2>>>24)%5;c.fillRect(x,y,bw,bh);x+=bw+gp}
+        y+=bh+38;c.textAlign="center";c.fillStyle="#777";c.font='24px '+FN;c.fillText(no.split("").join(" "),CX,y);y+=56;
+        c.fillStyle="#555";c.font='28px '+FN;c.fillText("ご来店ありがとうございました",CX,y);y+=44;c.fillText("また お話しに きてね",CX,y);y+=90;
+        return y;
+      }
+      var probe=document.createElement("canvas");probe.width=W;probe.height=4000;var endY=content(probe.getContext("2d"));
+      var H=endY+PY;
       var cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");
-      c.fillStyle="#F0CBD0";c.fillRect(0,0,W,H);
-      c.fillStyle="#E466A8";for(var y=0;y<9;y++)for(var x=0;x<24;x++){c.beginPath();c.arc(x*48+(y%2?24:0),y*48+24,9,0,7);c.globalAlpha=.4*(1-y/9);c.fill()}c.globalAlpha=1;
-      if(logo){var lw=600,lh=lw*logo.height/logo.width;c.drawImage(logo,(W-lw)/2,50,lw,lh)}
-      var py=330;c.save();c.shadowColor="rgba(54,14,196,.25)";c.shadowOffsetY=14;rr(c,50,py,980,1010,64);c.fillStyle=T.bg;c.fill();c.restore();
-      rr(c,50,py,980,1010,64);c.lineWidth=8;c.strokeStyle="#360EC4";c.stroke();
-      c.textAlign="center";c.fillStyle="#2A0AA0";c.font='900 40px "Zen Maru Gothic",sans-serif';c.fillText("あなたのタイプは",W/2,py+84);
-      if(nm){var nh=112,nw=nh*nm.width/nm.height;c.drawImage(nm,(W-nw)/2,py+110,nw,nh)}
-      if(ch){var chh=340*charK(R.top),cw=chh*ch.width/ch.height;c.drawImage(ch,(W-cw)/2,py+240+(340-chh),cw,chh)}
-      var tg=T.tagline,tw;c.font='900 38px "Zen Maru Gothic",sans-serif';tw=c.measureText(tg).width+70;
-      rr(c,(W-tw)/2,py+592,tw,64,32);c.fillStyle=R.top==="onri"?"#B87F00":(T.color);c.fill();c.fillStyle="#fff";c.fillText(tg,W/2,py+636);
-      var cw2=170,ch2=240,gap=22,x0=(W-(cw2*5+gap*4))/2;
-      cards.forEach(function(im,i){
-        var x=x0+i*(cw2+gap),y=py+676+Math.abs(i-2)*10;
-        c.save();c.translate(x+cw2/2,y+ch2/2);c.rotate((i-2)*.06);
-        c.shadowColor="rgba(0,0,0,.25)";c.shadowBlur=14;c.shadowOffsetY=6;
-        rr(c,-cw2/2,-ch2/2,cw2,ch2,14);c.fillStyle="#fff";c.fill();c.shadowColor="transparent";
-        if(im){c.save();rr(c,-cw2/2,-ch2/2,cw2,ch2,14);c.clip();c.drawImage(im,-cw2/2,-ch2/2,cw2,ch2);c.restore()}
-        c.restore();
-        c.beginPath();c.arc(x+10,y+4,24,0,7);c.fillStyle="#E466A8";c.fill();c.lineWidth=4;c.strokeStyle="#fff";c.stroke();
-        c.fillStyle="#fff";c.font='900 26px "Zen Maru Gothic",sans-serif';c.fillText(String(i+1),x+10,y+13);
-      });
-      c.fillStyle="#2A0AA0";c.font='900 34px "Zen Maru Gothic",sans-serif';c.fillText(rec.d.replace(/-/g,".")+" ・ "+rec.n+"人であそんだ",W/2,py+982);
-      c.font='900 30px "Zen Maru Gothic",sans-serif';c.fillStyle="#360EC4";c.fillText("カチカントーク タイワシタイワ",W/2,H-34);
+      var pg=mixHex(T.color==="#FFD016"?"#F5C92A":T.color,.26);c.fillStyle=pg;c.fillRect(0,0,W,H);
+      c.fillStyle=T.color==="#FFD016"?"#F5C92A":T.color;for(var yy=0;yy<H/48+1;yy++)for(var xx=0;xx<24;xx++){c.beginPath();c.arc(xx*48+(yy%2?24:0),yy*48+24,9,0,7);c.globalAlpha=.22;c.fill()}c.globalAlpha=1;
+      var tooth=28,th=14;
+      c.save();c.shadowColor="rgba(54,14,196,.22)";c.shadowOffsetY=14;c.beginPath();c.moveTo(PX,PY);
+      for(var i=0;i<PW/tooth;i++){c.lineTo(PX+i*tooth+tooth/2,PY+th);c.lineTo(PX+(i+1)*tooth,PY)}
+      c.lineTo(PX+PW,H-PY);
+      for(var i2=PW/tooth;i2>0;i2--){c.lineTo(PX+i2*tooth-tooth/2,H-PY-th);c.lineTo(PX+(i2-1)*tooth,H-PY)}
+      c.closePath();c.fillStyle="#FFFEF9";c.fill();c.restore();
+      content(c);
       cv.toBlob(function(b){
-        var file=new File([b],"kachikantalk-type.png",{type:"image/png"});
+        var file=new File([b],"kachikantalk-receipt.png",{type:"image/png"});
         if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"カチカントーク"}).catch(function(){})}
-        else{var u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="kachikantalk-type.png";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("画像を保存しました")}
+        else{var u=URL.createObjectURL(b),l=document.createElement("a");l.href=u;l.download="kachikantalk-receipt.png";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("画像を保存しました")}
       },"image/png");
     });
   }
