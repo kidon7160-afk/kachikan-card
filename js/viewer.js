@@ -17,7 +17,7 @@
     i=(i+N)%N;var t=TYPE_ORDER[i],T=TYPES[t];idx=i;
     sec.style.setProperty("--tbg",T.bg);host.style.setProperty("--c",T.color);
     stage.innerHTML='<img class="ts-ch" src="'+charImg(t)+'" alt="'+T.name+'" style="height:'+(92*charK(t)).toFixed(1)+'%"><div class="say">'+SAY[t].replace("\n","<br>")+'</div>';
-    info.innerHTML='<img class="nm" src="'+typeLogo(t)+'" alt="'+T.name+'"><span class="tag">'+T.tagline+'</span><p>'+T.desc+'</p>';
+    info.innerHTML='<img class="nm" src="'+typeLogo(t)+'" alt="'+T.name+'"><span class="tag">'+T.tagline+'</span><p>'+(T.intro||T.desc)+'</p>';
     btns.forEach(function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
     pv.querySelector("b").textContent=TYPES[TYPE_ORDER[(i+N-1)%N]].name;nx.querySelector("b").textContent=TYPES[TYPE_ORDER[(i+1)%N]].name;
     ts.classList.remove("tsl","tsr");if(dir){void ts.offsetWidth;ts.classList.add(dir>0?"tsr":"tsl")}
