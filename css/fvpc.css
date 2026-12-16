@@ -1,7 +1,7 @@
 /* v30: PC(幅1200px以上)のFV。りのさんのwebサイト案(案N)。スマホでは何も変わらない */
 .fvm,#cards{display:none}
 @media (min-width:1200px){
-  :root{--u:min(.86vh,.5vw,11px)}
+  :root{--u:min(.95vh,.5625vw,12px)}
   .ribbons{display:none}
   #ill1{display:none}
   .hero{height:100vh;min-height:700px;padding:0;display:block;position:relative;overflow:hidden}
