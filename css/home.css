@@ -151,3 +151,10 @@ section.sec{position:relative;padding:clamp(54px,9vw,110px) 0}
 @keyframes splF{50%{transform:translateY(-4px) rotate(4deg)}}
 .duel .thinker{position:absolute;right:clamp(6px,3vw,26px);top:calc(-1 * clamp(52px,10vw,98px));width:clamp(40px,8vw,74px);height:auto;pointer-events:none;animation:splF 4.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.duel .thinker{animation:none}}
+/* v30: 2番のカードの扇を、もう少し開いて見えるように。マウスを乗せるとさらに広がる */
+.in .fan5 img{transform:translateX(calc((var(--i) - 2)*30px)) rotate(calc((var(--i) - 2)*11deg)) translateY(var(--ty,0))}
+@media (hover:hover){
+  #s2 .fan5 img{transition-delay:0s}
+  #s2.in:hover .fan5 img{transform:translateX(calc((var(--i) - 2)*44px)) rotate(calc((var(--i) - 2)*8deg)) translateY(calc(var(--ty,0px) - 8px))}
+  #s2.in .fan5 img:hover{z-index:5;transform:translateX(calc((var(--i) - 2)*44px)) rotate(calc((var(--i) - 2)*8deg)) translateY(calc(var(--ty,0px) - 22px)) scale(1.08)}
+}
