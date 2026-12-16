@@ -1,0 +1,32 @@
+/* v30: PC(幅1200px以上)のFV。りのさんのwebサイト案(案N)。スマホでは何も変わらない */
+.fvm,#cards{display:none}
+@media (min-width:1200px){
+  .ribbons{display:none}
+  #ill1{display:none}
+  .hero{height:100vh;min-height:700px;padding:0;display:block;position:relative;overflow:hidden}
+  .hero > *:not(.fvm){display:none!important}
+  .fvm{display:block;position:absolute;inset:0}
+  .fvm .dp{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background-image:radial-gradient(circle,var(--pink) 1vh,transparent calc(1vh + 1px));background-size:6vh 6vh;background-position:var(--bp,0 0);z-index:0}
+  .fvm > :not(.dp){z-index:1}
+  .fvm .lg{position:absolute;left:50%;top:10vh;height:35vh;width:auto;translate:-50% 0;filter:drop-shadow(0 .6vh 0 rgba(54,14,196,.12))}
+  .fvm .crow{position:absolute;left:0;right:0;bottom:17vh;display:flex;justify-content:center;align-items:flex-end;gap:1.2vh}
+  .fvm .crow img{display:block;width:auto;filter:drop-shadow(.45vh 0 0 #fff) drop-shadow(-.45vh 0 0 #fff) drop-shadow(0 .45vh 0 #fff) drop-shadow(0 -.45vh 0 #fff);transition:transform .3s}
+  .fvm .crow img:hover{transform:translateY(-1.2vh) rotate(-2deg)}
+  .fvm .btns{position:absolute;left:0;right:0;bottom:3.5vh;display:flex;justify-content:center;gap:6vh}
+  .fvm .b{position:relative;display:grid;place-items:center;width:40vh;height:8.6vh;border:0;border-radius:99px;font-family:"Mochiy Pop One","Zen Maru Gothic",sans-serif;font-size:3.2vh;letter-spacing:.06em;text-decoration:none;color:#fff;background:var(--blue);box-shadow:0 .6vh 0 #1d0785;transition:transform .2s;cursor:pointer}
+  .fvm .b.o{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 .45vh var(--blue),0 .6vh 0 rgba(54,14,196,.25)}
+  .fvm .b:hover{transform:translateY(-.4vh)}
+  .fvm .b.soon{background:#8f7be0;box-shadow:0 .6vh 0 #6a55c4;cursor:default}
+  .fvm .b.soon:hover{transform:none}
+  .fvm .b.soon::after{content:"準備中";position:absolute;right:-1vh;top:-1.6vh;background:var(--pink);color:#fff;font-size:1.6vh;padding:.3vh 1.2vh;border-radius:99px;rotate:8deg;box-shadow:0 0 0 .35vh #fff}
+  .fvm .cart{position:absolute;left:8vw;top:8vh;height:21vh;width:auto;rotate:-4deg;filter:drop-shadow(.45vh 0 0 #fff) drop-shadow(-.45vh 0 0 #fff) drop-shadow(0 .45vh 0 #fff) drop-shadow(0 -.45vh 0 #fff)}
+  .fvm .astro{position:absolute;left:77vw;top:15vh;height:40vh;width:auto;animation:fvflt 6s ease-in-out infinite;filter:drop-shadow(.45vh 0 0 #fff) drop-shadow(-.45vh 0 0 #fff) drop-shadow(0 .45vh 0 #fff) drop-shadow(0 -.45vh 0 #fff)}
+  @keyframes fvflt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2vh) rotate(3deg)}}
+  .fvm .st{position:absolute;width:var(--s);height:var(--s);rotate:var(--r);filter:drop-shadow(.4vh 0 0 #fff) drop-shadow(-.4vh 0 0 #fff) drop-shadow(0 .4vh 0 #fff) drop-shadow(0 -.4vh 0 #fff)}
+  #cards{display:block;padding:4vh 0;overflow:hidden}
+  #cards .track{display:flex;gap:1.6vw;width:max-content;animation:fvcard 70s linear infinite}
+  #cards img{height:22vh;width:auto;border-radius:1.1vh;box-shadow:0 .8vh 1.8vh rgba(60,44,90,.18);rotate:var(--r)}
+  @keyframes fvcard{to{transform:translateX(-50%)}}
+}
+@media (min-width:1200px) and (prefers-reduced-motion:reduce){.fvm .astro,#cards .track{animation:none}}
+@media (min-width:2200px){header.top .nav{zoom:1.4}}
