@@ -10,7 +10,7 @@
   .fvm .stg{position:absolute;left:50%;top:50%;width:calc(var(--u)*177.78);height:calc(var(--u)*100);translate:-50% -50%}
   .fvm .dp{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background-image:radial-gradient(circle,var(--pink) calc(var(--u)*1),transparent calc(calc(var(--u)*1) + 1px));background-size:calc(var(--u)*6) calc(var(--u)*6);background-position:var(--bp,0 0);z-index:0}
   .fvm > :not(.dp){z-index:1}
-  .fvm .lg{position:absolute;left:50%;top:calc(var(--u)*10);height:calc(var(--u)*35);width:auto;translate:-50% 0;filter:drop-shadow(0 calc(var(--u)*.6) 0 rgba(54,14,196,.12))}
+  .fvm .lg{position:absolute;left:50%;top:calc(var(--u)*10);height:calc(var(--u)*35);width:auto;translate:-50% 0;filter:drop-shadow(calc(var(--u)*.45) 0 0 #fff) drop-shadow(calc(var(--u)*-.45) 0 0 #fff) drop-shadow(0 calc(var(--u)*.45) 0 #fff) drop-shadow(0 calc(var(--u)*-.45) 0 #fff) drop-shadow(0 calc(var(--u)*.6) 0 rgba(54,14,196,.12))}
   .fvm .crow{position:absolute;left:0;right:0;bottom:calc(var(--u)*17);display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*1.2)}
   .fvm .crow img{display:block;width:auto;filter:drop-shadow(calc(var(--u)*.45) 0 0 #fff) drop-shadow(calc(var(--u)*-.45) 0 0 #fff) drop-shadow(0 calc(var(--u)*.45) 0 #fff) drop-shadow(0 calc(var(--u)*-.45) 0 #fff);transition:transform .3s}
   .fvm .crow img:first-child{margin-right:calc(var(--u)*-4);position:relative;z-index:1}
