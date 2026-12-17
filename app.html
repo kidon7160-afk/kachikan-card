@@ -2,29 +2,6 @@
 <html lang="ja"><head>
 <title>カチカントーク lite</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>
-/* v30: iPad表示用。iPad(縦)などの大きい画面では、アプリを拡大した枠(iframe)に入れて表示する。
-   ?ipad=0 で無効、?ipad=1 で強制。ふたり並び(ブース)モードと、すでに枠の中のときは何もしない。 */
-(function(){
-  try{
-    var q=new URLSearchParams(location.search);
-    if(q.get("framed")==="1"||q.get("ipad")==="0")return;
-    var solo=q.get("solo")==="1"||q.get("pair")==="1";
-    var big=Math.min(innerWidth,innerHeight)>=640&&(navigator.maxTouchPoints||0)>1;
-    if(!(q.get("ipad")==="1"||(solo&&big)))return;
-    q.set("framed","1");
-    var u=location.pathname+"?"+q.toString();
-    document.write('<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-     +'<style>html,body{margin:0;height:100%;background:#FFE9F2;overflow:hidden}#ipw{position:fixed;inset:0;overflow:hidden}'
-     +'#ipf{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#FFE9F2}</style>'
-     +'<div id="ipw"><iframe id="ipf" src="'+u.replace(/"/g,"&quot;")+'" allow="fullscreen"></iframe></div>'
-     +'<scr'+'ipt>(function(){var f=document.getElementById("ipf");function fit(){var W=innerWidth,H=innerHeight,z=H/700,w=Math.min(W/z,520),h=700;if(W<H*0.85){z=W/480;w=480;h=H/z;}'
-     +'f.style.width=w+"px";f.style.height=h+"px";f.style.transform="scale("+z+")";f.style.left=((W-w*z)/2)+"px";}'
-     +'fit();addEventListener("resize",fit);addEventListener("orientationchange",fit);})();</scr'+'ipt>'
-     +'<plaintext style="display:none">');
-  }catch(e){}
-})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -813,7 +790,7 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art .cw0{translate:var(--sx,0) 0}
 .dpile{left:-4%;bottom:3%;width:calc(var(--cw)*.34);height:50%}
 /* v31: 手放した置き場を、真ん中のカードと左はしの、ちょうど中間へ */
-.dpile{left:max(-4%,calc((50% - var(--cw)/2)/2 - var(--cw)*.24))}
+.dpile{width:calc(var(--cw)*.27);left:max(-2%,calc((50% - var(--cw)/2)/2 - var(--cw)*.135))}
 .dstk{left:0;width:100%;translate:0 0}
 .game.g3 .drawn.art .swarrows{position:absolute;left:0;right:0;bottom:-40px;margin:0;z-index:3;padding:0 2%}
 .opfly{position:fixed;z-index:8999;pointer-events:none;border-radius:6px;box-shadow:0 6px 16px rgba(20,10,60,.35);transform-origin:50% 50%}
