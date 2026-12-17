@@ -1036,6 +1036,10 @@ body.net{background:var(--host-bg)}
 .tut .hl{box-shadow:0 0 0 3px rgba(255,255,255,.55) inset !important;border-radius:22px}
 /* v39: 「山札 あと◯枚」を、iPadだけ真ん中のカードの右上に寄せる(スマホは前のまま) */
 @media (min-width:600px){.game.g3 .drawn.art .deckbox{right:max(0px,calc(50% - var(--cw)/2 - 2px))}}
+/* v41: iPadでは矢印がカードの外(ピンクの背景の上)に出るので、白ではなく 手放す=ピンク / 残す=青 で描く */
+@media (min-width:600px){
+.game.g3 .drawn.art .swa .chev svg{stroke:var(--c);filter:drop-shadow(0 0 2px #fff)}
+}
 </style>
 </head><body class="net">
 
