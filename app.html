@@ -789,6 +789,8 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art{--rs:calc(22px + 30px + 26px + var(--mw)*1.4 + 12px);--cw:min(80cqw,calc((100cqh - var(--rs))*63/88))}
 .game.g3 .drawn.art .cw0{translate:var(--sx,0) 0}
 .dpile{left:-4%;bottom:3%;width:calc(var(--cw)*.34);height:50%}
+/* v31: 手放した置き場を、真ん中のカードと左はしの、ちょうど中間へ */
+@media (min-width:600px){.dpile{width:calc(var(--cw)*.21);left:max(-3%,calc((45% - var(--cw)/2)/2 - var(--cw)*.105))}}
 .dstk{left:0;width:100%;translate:0 0}
 .game.g3 .drawn.art .swarrows{position:absolute;left:0;right:0;bottom:-40px;margin:0;z-index:3;padding:0 2%}
 .opfly{position:fixed;z-index:8999;pointer-events:none;border-radius:6px;box-shadow:0 6px 16px rgba(20,10,60,.35);transform-origin:50% 50%}
@@ -1028,6 +1030,12 @@ body.net{background:var(--host-bg)}
 /* ===== v29: 使い方の説明は画面のどこをタップしても次へ ===== */
 .tut.tapnext{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tut.tapnext .hl{pointer-events:auto}
+/* v34 */
+/* v34: 使い方の暗幕はSVGで描く / 山札あと◯枚を少し大きく */
+.tut .tdim{position:absolute;left:0;top:0;pointer-events:none;display:block}
+.tut .hl{box-shadow:0 0 0 3px rgba(255,255,255,.55) inset !important;border-radius:22px}
+/* v38: 「山札 あと◯枚」を、真ん中のカードの右上に寄せる */
+.game.g3 .drawn.art .deckbox{right:max(0px,calc(50% - var(--cw)/2 - 2px))}
 </style>
 </head><body class="net">
 
@@ -1663,6 +1671,12 @@ function positionTut(w){
   if(!rc){hl.style.display="none";bub.style.top="35%";if(tail)tail.style.display="none";return}
   var pd=st.pad||[6,6,6,6],l=rc.l-pd[3],t=rc.t-pd[0],wd=(rc.r-rc.l)+pd[1]+pd[3],ht=(rc.b-rc.t)+pd[0]+pd[2];
   hl.style.left=l+"px";hl.style.top=t+"px";hl.style.width=wd+"px";hl.style.height=ht+"px";
+  (function(){var tu=hl.parentNode,W=tu.clientWidth,H=tu.clientHeight,sv=tu.querySelector(".tdim");
+    if(!sv){sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","tdim");sv.setAttribute("aria-hidden","true");sv.innerHTML='<path fill-rule="evenodd" fill="rgba(24,10,70,.86)"/>';tu.insertBefore(sv,hl)}
+    var r=Math.min(22,wd/2,ht/2),x2=l+wd,y2=t+ht;
+    sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("width",W);sv.setAttribute("height",H);
+    sv.firstChild.setAttribute("d","M0 0H"+W+"V"+H+"H0Z M"+(l+r)+" "+t+"H"+(x2-r)+"A"+r+" "+r+" 0 0 1 "+x2+" "+(t+r)+"V"+(y2-r)+"A"+r+" "+r+" 0 0 1 "+(x2-r)+" "+y2+"H"+(l+r)+"A"+r+" "+r+" 0 0 1 "+l+" "+(y2-r)+"V"+(t+r)+"A"+r+" "+r+" 0 0 1 "+(l+r)+" "+t+"Z");
+  })();
   var bh=bub.offsetHeight,gap=20,below=t+ht+gap,fits=below+bh<rc.h-10,top=fits?below:(t-gap-bh);
   top=Math.max(8,top);bub.style.top=top+"px";
   if(tail){tail.className="tail "+(fits?"up":"down");
