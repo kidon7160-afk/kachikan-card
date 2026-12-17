@@ -812,6 +812,8 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art{--rs:calc(22px + 30px + 26px + var(--mw)*1.4 + 12px);--cw:min(80cqw,calc((100cqh - var(--rs))*63/88))}
 .game.g3 .drawn.art .cw0{translate:var(--sx,0) 0}
 .dpile{left:-4%;bottom:3%;width:calc(var(--cw)*.34);height:50%}
+/* v31: 手放した置き場を、真ん中のカードと左はしの、ちょうど中間へ */
+.dpile{left:max(-4%,calc((50% - var(--cw)/2)/2 - var(--cw)*.24))}
 .dstk{left:0;width:100%;translate:0 0}
 .game.g3 .drawn.art .swarrows{position:absolute;left:0;right:0;bottom:-40px;margin:0;z-index:3;padding:0 2%}
 .opfly{position:fixed;z-index:8999;pointer-events:none;border-radius:6px;box-shadow:0 6px 16px rgba(20,10,60,.35);transform-origin:50% 50%}
