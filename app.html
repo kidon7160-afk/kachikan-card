@@ -1044,6 +1044,14 @@ body.net{background:var(--host-bg)}
 @media (min-width:600px){
 .game.g3 .dpile{width:var(--ow);left:max(-3%,calc((45% - var(--cw)/2)/2 - var(--ow)/2))}
 }
+/* v44: iPad(Safari)でフィルターの光が出ないことがあるので、光は「太い色の線を重ねる」方法で描く */
+.swa .chev svg .g1,.swa .chev svg .g2{display:none}
+@media (min-width:600px){
+.game.g3 .drawn.art .swa .chev svg{filter:none;overflow:visible}
+.game.g3 .drawn.art .swa .chev svg .g1,.game.g3 .drawn.art .swa .chev svg .g2{display:inline;stroke:var(--c);fill:none;stroke-linecap:round;stroke-linejoin:round}
+.game.g3 .drawn.art .swa .chev svg .g1{stroke-width:12;opacity:.22}
+.game.g3 .drawn.art .swa .chev svg .g2{stroke-width:5.5;opacity:.6}
+}
 </style>
 </head><body class="net">
 
@@ -1914,7 +1922,7 @@ function gameView(w){
     var idle=idleOn(w);
     h+='<div class="drawn art'+(mine?' decided':'')+(idle?' idle':'')+'" data-swipe="'+(canSwipe?1:0)+'">'+deckBox(left)+
       '<div class="cardrow">'+discardPile(w,g.discard)+'<div class="cw0'+(nb?' stacked':'')+'" style="--sx:-'+(nb*1.5)+'px"><div class="cs">'+behind+'<div class="cwrap"><div class="hcard" role="img" style="'+(CARD_LAYOUT[cw]||"")+'" aria-label="価値観カード「'+esc(cw)+'」"><span class="ha"><img alt="" draggable="false" src="'+(ART_IMG[cw]||CARD_IMG[cw]||"")+'"></span><div class="hr"><i class="f1"></i><i class="f2"></i><span class="ht"><img alt="" draggable="false" src="'+(CARD_IMG[cw]||"")+'"></span>'+(hintOf(S.cur)?'<p>'+esc(hintOf(S.cur))+'</p>':'')+'</div><span class="hk"><svg class="hksc" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#360EC4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M61 31V73M49 73H73M35 39Q61 33 87 37M37 39L28 57M37 39L46 57M86 37L77 55M86 37L95 55"/></g><g fill="#360EC4"><circle cx="61" cy="29" r="4"/><path d="M26 57H48A11 9 0 0 1 26 57Z"/><path d="M75 55H97A11 9 0 0 1 75 55Z"/></g></svg></span></div><span class="stp keep">残す</span><span class="stp drop">手放す</span>'+(mine?'<span class="wt">'+esc(on)+'さんを待っています…</span>':'')+'</div></div>'+
-      '<div class="swarrows"><button class="swa d" type="button" data-act="drop" tabindex="-1" aria-label="手放す"><b>手放す</b><span class="chev"><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg></span></button><button class="swa k" type="button" data-act="keep" tabindex="-1" aria-label="残す"><b>残す</b><span class="chev"><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline points="3,3 11,17 3,31"/></svg></span></button></div></div></div></div>';
+      '<div class="swarrows"><button class="swa d" type="button" data-act="drop" tabindex="-1" aria-label="手放す"><b>手放す</b><span class="chev"><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg></span></button><button class="swa k" type="button" data-act="keep" tabindex="-1" aria-label="残す"><b>残す</b><span class="chev"><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg><svg viewBox="0 0 14 34" aria-hidden="true"><polyline class="g1" points="3,3 11,17 3,31"/><polyline class="g2" points="3,3 11,17 3,31"/><polyline points="3,3 11,17 3,31"/></svg></span></button></div></div></div></div>';
     if(g.swap)h+='<div class="prompt">手札がいっぱいです。入れ替えるカードをタップ</div>';
     else h+='<div class="prompt ph">&nbsp;</div>';
     h+='<div class="zlabel"><span>あなたが残したカード</span></div>'+myHandRow(w,g.hand,!!g.swap&&!mine);
