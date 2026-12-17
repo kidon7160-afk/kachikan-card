@@ -789,8 +789,6 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art{--rs:calc(22px + 30px + 26px + var(--mw)*1.4 + 12px);--cw:min(80cqw,calc((100cqh - var(--rs))*63/88))}
 .game.g3 .drawn.art .cw0{translate:var(--sx,0) 0}
 .dpile{left:-4%;bottom:3%;width:calc(var(--cw)*.34);height:50%}
-/* v31: 手放した置き場を、真ん中のカードと左はしの、ちょうど中間へ */
-.dpile{width:calc(var(--cw)*.27);left:max(-2%,calc((50% - var(--cw)/2)/2 - var(--cw)*.135))}
 .dstk{left:0;width:100%;translate:0 0}
 .game.g3 .drawn.art .swarrows{position:absolute;left:0;right:0;bottom:-40px;margin:0;z-index:3;padding:0 2%}
 .opfly{position:fixed;z-index:8999;pointer-events:none;border-radius:6px;box-shadow:0 6px 16px rgba(20,10,60,.35);transform-origin:50% 50%}
@@ -1022,12 +1020,6 @@ body.net{background:var(--host-bg)}
 .ix2 .ixgo{position:absolute;left:calc(var(--u)*42.64);top:calc(var(--u)*420.15);width:calc(var(--u)*176.1);height:calc(var(--u)*31.18);border:0;border-radius:999px;background:#E466A8;color:#fff;font-family:"ZMB",var(--f-display);font-weight:900;font-size:calc(var(--u)*13);letter-spacing:.04em;padding:0;opacity:0;transform:translateY(calc(var(--u)*8));transition:opacity .45s,transform .45s;pointer-events:none;box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) calc(var(--u)*-3) rgba(180,40,110,.45)}
 .ix2.fin .ixgo{opacity:1;transform:none;pointer-events:auto}
 .ix2 .ixgo:active{transform:scale(.97)}
-/* v32: iPadなど横に余裕がある画面では、導入画面の文字を左へ・宇宙飛行士を右へ広げる(スマホは --xs=0 で変化なし) */
-.ix2 .ixf{--xs:max(0px,calc((100cqw - var(--fw))/2))}
-.ix2 .ixp0 .ixl{left:calc(var(--u)*17 - var(--xs)*.6)}
-.ix2 .ixp1 .ixl{left:calc(var(--u)*19 - var(--xs)*.6)}
-.ix2 .ixastro{left:calc(var(--u)*170.25 + var(--xs)*.55)}
-
 .ix2 .ixgo.nudge{animation:ixnudge .5s ease}
 @keyframes ixnudge{0%,100%{transform:none}30%{transform:scale(1.07)}60%{transform:scale(.97)}}
 .ix2 .ixskip{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:3;border:0;background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:999px}
