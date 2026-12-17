@@ -1040,6 +1040,10 @@ body.net{background:var(--host-bg)}
 @media (min-width:600px){
 .game.g3 .drawn.art .swa .chev svg{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 1.5px var(--c)) drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 10px var(--g))}
 }
+/* v43: iPadの手放したカードを、相手が残したカード(上の5枚)と同じ大きさにそろえる */
+@media (min-width:600px){
+.game.g3 .dpile{width:var(--ow);left:max(-3%,calc((45% - var(--cw)/2)/2 - var(--ow)/2))}
+}
 </style>
 </head><body class="net">
 
