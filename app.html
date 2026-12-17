@@ -790,7 +790,7 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art .cw0{translate:var(--sx,0) 0}
 .dpile{left:-4%;bottom:3%;width:calc(var(--cw)*.34);height:50%}
 /* v31: 手放した置き場を、真ん中のカードと左はしの、ちょうど中間へ */
-@media (min-width:600px){.dpile{width:calc(var(--cw)*.21);left:max(-3%,calc((45% - var(--cw)/2)/2 - var(--cw)*.105))}}
+@media (min-width:600px){.dpile{width:calc(var(--cw)*.34);left:max(-3%,calc((45% - var(--cw)/2)/2 - var(--cw)*.17))}}
 .dstk{left:0;width:100%;translate:0 0}
 .game.g3 .drawn.art .swarrows{position:absolute;left:0;right:0;bottom:-40px;margin:0;z-index:3;padding:0 2%}
 .opfly{position:fixed;z-index:8999;pointer-events:none;border-radius:6px;box-shadow:0 6px 16px rgba(20,10,60,.35);transform-origin:50% 50%}
@@ -1034,8 +1034,8 @@ body.net{background:var(--host-bg)}
 /* v34: 使い方の暗幕はSVGで描く / 山札あと◯枚を少し大きく */
 .tut .tdim{position:absolute;left:0;top:0;pointer-events:none;display:block}
 .tut .hl{box-shadow:0 0 0 3px rgba(255,255,255,.55) inset !important;border-radius:22px}
-/* v38: 「山札 あと◯枚」を、真ん中のカードの右上に寄せる */
-.game.g3 .drawn.art .deckbox{right:max(0px,calc(50% - var(--cw)/2 - 2px))}
+/* v39: 「山札 あと◯枚」を、iPadだけ真ん中のカードの右上に寄せる(スマホは前のまま) */
+@media (min-width:600px){.game.g3 .drawn.art .deckbox{right:max(0px,calc(50% - var(--cw)/2 - 2px))}}
 </style>
 </head><body class="net">
 
