@@ -1057,6 +1057,12 @@ body.net{background:var(--host-bg)}
 .game.g3 .drawn.art{--cw:min(40.4vw,min(80cqw,calc((100cqh - var(--rs))*63/88)))}
 .game.g3 .zone.me{padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}
 }
+/* v47: iPad用。(1)全画面でも、バーが出ているときと同じくらいのカードの大きさに(幅の44.4%まで。v46より10%大きく) (2)チャットのボタンが、下の『残したカード』と重ならないよう、下に余白をとる */
+@media (min-width:600px){
+.game.g3 .drawn.art{--cw:min(44.4vw,min(80cqw,calc((100cqh - var(--rs))*63/88)))}
+.game.g3 .drawn.art{margin-top:8px}
+.game.g3 .zone.me{padding-bottom:max(64px,calc(env(safe-area-inset-bottom) + 64px))}
+}
 </style>
 </head><body class="net">
 
