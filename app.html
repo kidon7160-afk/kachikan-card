@@ -1065,6 +1065,11 @@ body.net{background:var(--host-bg)}
 @media (min-width:600px) and (min-height:1020px){
 .game.g3 .drawn.art .deckbox{top:-16px}
 }
+.inv .row.invbig{flex-direction:column;align-items:stretch;gap:8px}
+.inv .gbtn.big{width:100%;padding:14px 12px;font-size:1.05rem;font-weight:900;border-radius:16px}
+.inv .subrow{display:flex;justify-content:center;gap:22px}
+.inv .linkbtn{border:0;background:none;color:var(--muted,#6b6580);font-size:.78rem;font-weight:700;text-decoration:underline;padding:4px 6px;font-family:inherit;cursor:pointer}
+.inv .linkbtn:disabled{opacity:.4}
 </style>
 </head><body class="net">
 
@@ -1730,9 +1735,8 @@ function inviteBlock(w,m){
     html+='<h4>'+esc(fromName)+'さんから、価値観カードのお誘い</h4>';
     html+='<p>「買い物のときに大切にしていること」を、カードを選びながら話すゲームです。同じカードを2人で順番に「残す／手放す」で決めて、大切な5枚に絞ります。10分ほど。</p>';
     if(st==="pending"||st==="later"){
-      html+='<div class="row"><button class="gbtn pri" type="button" data-act="accept">やってみる</button>'+
-        '<button class="gbtn" type="button" data-act="later"'+(st==="later"?" disabled":"")+'>あとで</button>'+
-        '<button class="gbtn" type="button" data-act="decline">今回は見送る</button></div>';
+      html+='<div class="row invbig"><button class="gbtn pri big" type="button" data-act="accept">やってみる</button>'+
+        '<div class="subrow"><button class="linkbtn" type="button" data-act="later"'+(st==="later"?" disabled":"")+'>あとで</button></div></div>';
       if(st==="later")html+='<div class="st" style="margin-top:6px">あとで返事をします</div>';
     }else{
       html+='<div class="st">'+(st==="accepted"?"はじめました":"今回は見送りました")+'</div>';
@@ -2718,6 +2722,18 @@ document.body.className="net";
     $("j-resume").addEventListener("click",function(){startHost(h.code,h)})}
   var g=lsGet("kc-guest-s2");
   if(g&&g.code&&!QS.get("c")&&!$("j-code").value){$("j-code").value=g.code;$("j-msg").textContent="前回のコードを入れておきました。「入る」を押してください。"}
+})();
+/* ---------- exhibition mode: after the final chat sits idle, go back to the first chat ---------- */
+(function(){
+  if(MODE!=="solo")return;
+  var secs=Number(QS.get("idle"))||60,last=Date.now();
+  ["pointerdown","touchstart","keydown","input"].forEach(function(ev){document.addEventListener(ev,function(){last=Date.now()},true)});
+  setInterval(function(){
+    var p=S&&S.p&&S.p.me;
+    var atFinalChat=p&&S.revealed&&!S.playing&&p.screen==="chat"&&!p.tut;
+    if(!atFinalChat){last=Date.now();return}
+    if(Date.now()-last>=secs*1000)location.reload();
+  },1000);
 })();
 if(MODE==="solo"){startSolo()}else if(MODE==="pair"&&!QS.get("c")){startHost(String(1000+Math.floor(Math.random()*9000)))}
 else if(QS.get("watch")&&/^\d{4}$/.test(QS.get("watch"))){startWatch(QS.get("watch"))}else if(QS.get("host")){var hc=QS.get("host");startHost(/^\d{4}$/.test(hc)?hc:String(1000+Math.floor(Math.random()*9000)))}
