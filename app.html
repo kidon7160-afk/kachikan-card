@@ -1061,6 +1061,10 @@ body.net{background:var(--host-bg)}
 @media (min-width:600px) and (min-height:1020px){
 .game.g3 .drawn.art{margin-top:30px}
 }
+/* v51: iPad用。「山札 あと◯枚」をカードから離すのは、縦に余裕のある全画面のときだけ(上にバーがあるときは今まで通り) */
+@media (min-width:600px) and (min-height:1020px){
+.game.g3 .drawn.art .deckbox{top:-16px}
+}
 </style>
 </head><body class="net">
 
